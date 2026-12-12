@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012546-E0FF-InfinitelyManyWallSunSunPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$ and $F_1=1$, with $F_{n+2}=F_{n+1}+F_n$ for every $n\\ge 0$. For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$. A prime $p$ is a Wall–Sun–Sun prime if $\\pi(p)=\\pi(p^2)$.\n\nThe conjecture asserts that there are infinitely many Wall–Sun–Sun primes. Equivalently, for every $B\\in\\mathbb{N}$ there is a prime $p>B$ with $\\pi(p)=\\pi(p^2)$.",
+          "title": "Infinitely many Wall–Sun–Sun primes",
+          "value": "The conjecture asks whether the least positive period of the fixed Fibonacci sequence is preserved at arbitrarily large prime moduli when each modulus is lifted to its square."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，且对每个 $n\\ge 0$ 有 $F_{n+2}=F_{n+1}+F_n$。对每个正整数 $m$，Pisano 周期 $\\pi(m)$ 是使得对每个 $n\\ge 0$ 都有 $F_{n+k}\\equiv F_n\\pmod{m}$ 的最小正整数 $k$。若素数 $p$ 满足 $\\pi(p)=\\pi(p^2)$，则称它为 Wall–Sun–Sun 素数。\n\n猜想断言 Wall–Sun–Sun 素数有无穷多个。等价地，对每个 $B\\in\\mathbb{N}$，都存在素数 $p>B$ 满足 $\\pi(p)=\\pi(p^2)$。",
+          "title": "无穷多个 Wall–Sun–Sun 素数",
+          "value": "该猜想考察对任意给定的界，是否总能找到超过该界的素数，使同一斐波那契数列的最小正周期在模数提升到该素数的平方时保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas‑Stephan Elsenhans",
+          "Jörg Jahnel"
+        ],
+        "locator": "Section Four, paragraph 4.1, printed page eight, on infinitely many exceptional primes.",
+        "path": "README.md",
+        "prior_credit": "Elsenhans and Jahnel state the infinitude expectation and give a heuristic. Their computation excludes exceptional primes in the stated finite range. Shi and coauthors later cite that work and Klaska. The first occurrence before this version has not been established.",
+        "revision": "f1eecdaeeaa5eea9f25aff6a33f728c44eb5b5bc",
+        "sha256": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157"
+      },
+      "state": "preparing",
+      "target_digest": "cbb6768830d590c36a046fbc39dade223bc9a45b51dda455e5829e3d377981a2"
+    }
+  }
 }
