@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$ and $F_1=1$, with $F_{n+2}=F_{n+1}+F_n$ for every $n\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib (n + k) % m = Nat.fib n % m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime variable ranges over all natural-number primes. The definition of the Pisano period uses positive moduli.",
+      "id": "positive-modulus-domain",
+      "lean_fragment": "Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$.",
+      "id": "least-positive-period",
+      "lean_fragment": "pisanoPeriod (m : ℕ) : ℕ :=\n    sInf {k : ℕ | 0 < k ∧ ∀ n : ℕ, Nat.fib (n + k) % m = Nat.fib n % m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime $p$ is a Wall–Sun–Sun prime if $\\pi(p)=\\pi(p^2)$.",
+      "id": "wall-sun-sun-prime",
+      "lean_fragment": "Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that there are infinitely many Wall–Sun–Sun primes.",
+      "id": "infinitely-many-primes",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every $B\\in\\mathbb{N}$ there is a prime $p>B$ with $\\pi(p)=\\pi(p^2)$.",
+      "id": "unbounded-witnesses",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1eecdaeeaa5eea9f25aff6a33f728c44eb5b5bc",
+  "reading": {
+    "en": {
+      "contribution": "The registration fixes the Fibonacci initial values and the least positive period, and expresses the conjecture as infinitude of the set of qualifying primes. The manuscript also gives the equivalent statement that a qualifying prime exists above every natural bound.",
+      "credit": "Andreas‑Stephan Elsenhans and Jörg Jahnel state the infinitude conjecture in their June 2010 preprint and support it with a heuristic. They establish a finite exclusion result. Minjia Shi and coauthors restate the conjecture and cite that preprint and J. Klaska’s 2007 article. The earliest attestation is still to be established.",
+      "motivation": "The conjecture asks whether there are infinitely many primes at which the least positive period of the Fibonacci sequence is preserved when the prime modulus is replaced by its square.",
+      "statement": "Let $F_0=0$ and $F_1=1$, with $F_{n+2}=F_{n+1}+F_n$ for every $n\\ge 0$. For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$. A prime $p$ is a Wall–Sun–Sun prime if $\\pi(p)=\\pi(p^2)$.\n\nThe conjecture asserts that there are infinitely many Wall–Sun–Sun primes. Equivalently, for every $B\\in\\mathbb{N}$ there is a prime $p>B$ with $\\pi(p)=\\pi(p^2)$.",
+      "title": "Infinitely many Wall–Sun–Sun primes"
+    },
+    "zh": {
+      "contribution": "题面固定斐波那契数列的初值和最小正周期的定义，将猜想形式化为满足周期相等条件的素数集合是无限集，并给出在任意自然数界之外仍有合格素数的等价表述。",
+      "credit": "Andreas‑Stephan Elsenhans 和 Jörg Jahnel 在二〇一〇年六月的预印本中明确写出无穷多性猜想，给出启发式论证，并在有限范围内排除了例外素数。Minjia Shi 等人重述猜想并引用该预印本与 J. Klaska 于二〇〇七年发表的文章。猜想的最早出处仍待考证。",
+      "motivation": "这个猜想考察是否有无穷多个素数，使斐波那契数列的最小正周期在模数从该素数提升到其平方时保持相同。",
+      "statement": "设 $F_0=0$、$F_1=1$，且对每个 $n\\ge 0$ 有 $F_{n+2}=F_{n+1}+F_n$。对每个正整数 $m$，Pisano 周期 $\\pi(m)$ 是使得对每个 $n\\ge 0$ 都有 $F_{n+k}\\equiv F_n\\pmod{m}$ 的最小正整数 $k$。若素数 $p$ 满足 $\\pi(p)=\\pi(p^2)$，则称它为 Wall–Sun–Sun 素数。\n\n猜想断言 Wall–Sun–Sun 素数有无穷多个。等价地，对每个 $B\\in\\mathbb{N}$，都存在素数 $p>B$ 满足 $\\pi(p)=\\pi(p^2)$。",
+      "title": "无穷多个 Wall–Sun–Sun 素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012546-E0FF-InfinitelyManyWallSunSunPrimes",
+  "review_scope": {
+    "boundary_cases": "The index starts at zero, the shift starts at one and a prime witness must exceed the bound strictly. The prime predicate includes two and five in the domain, independently of whether they meet the equality.",
+    "correspondence": {
+      "conclusion": "The set of primes with equal periods at the prime and its square is infinite. This is equivalent to having a qualifying prime strictly above each natural bound.",
+      "correspondence": "Mathlib Nat.fib gives the stated recurrence, equality of remainders gives the congruence, the natural infimum gives the least positive shift, and Set.Infinite records the required infinitude.",
+      "definitions": "The Fibonacci sequence starts with zero and one. Its Pisano period is the smallest strictly positive shift preserving every residue modulo the given positive modulus. A Wall–Sun–Sun prime is one for which this period agrees at the prime and its square.",
+      "hypotheses": "The candidate variable ranges over all natural-number primes, so both evaluated moduli are positive. The period condition ranges over all natural Fibonacci indices.",
+      "reviewer": "site-review-7w7EuJz_1cvzDgRZ1Cb7v6oWDaD0Ktpowf6ia9Izl1I",
+      "scope": "The target concerns the fixed classical Fibonacci sequence. It leaves the prime unrestricted except for primality and the period equality, and preserves the affirmative direction of the infinitude conjecture.",
+      "source_statement": "Elsenhans and Jahnel explicitly expect infinitely many exceptional primes for the quadratic field generated by the square root of five in paragraph four point one on printed page eight. Their prime-power growth theorem and exceptional-prime criterion identify the relevant equality. On page two, Shi and coauthors state infinitude directly with the two Fibonacci periods."
+    },
+    "dependencies": "Mathlib supplies natural Fibonacci numbers, natural remainders, the natural infimum and set infinitude. The proposition is closed and carries no extra arithmetic assumption.",
+    "domains": "The prime, the recurrence index, the period and the modulus are natural numbers. Candidate periods are strictly positive and both moduli used by the proposition exceed one.",
+    "nonvacuity": "The Fibonacci update is a permutation of the residue pairs for every positive modulus. A positive return of the initial pair repeats every subsequent residue and gives a nonempty set of candidate shifts. Bounded subsets of the natural numbers lie in finite initial segments.",
+    "preparer": "site-publication-f1eecdaeeaa5eea9f25aff6a33f728c44eb5b5bc",
+    "reviewer": "site-review-7w7EuJz_1cvzDgRZ1Cb7v6oWDaD0Ktpowf6ia9Izl1I",
+    "source_sha256": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157",
+    "target_digest": "cbb6768830d590c36a046fbc39dade223bc9a45b51dda455e5829e3d377981a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas‑Stephan Elsenhans",
+      "Jörg Jahnel"
+    ],
+    "locator": "Section Four, paragraph 4.1, printed page eight, on infinitely many exceptional primes.",
+    "path": "README.md",
+    "prior_credit": "Elsenhans and Jahnel state the infinitude expectation and give a heuristic. Their computation excludes exceptional primes in the stated finite range. Shi and coauthors later cite that work and Klaska. The first occurrence before this version has not been established.",
+    "revision": "f1eecdaeeaa5eea9f25aff6a33f728c44eb5b5bc",
+    "sha256": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157"
+  },
+  "source_digest": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157",
+  "sources": {
+    "README.md": {
+      "sha256": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pisanoPeriod (m : ℕ) : ℕ :=\n    sInf {k : ℕ | 0 < k ∧ ∀ n : ℕ, Nat.fib (n + k) % m = Nat.fib n % m}\n  Set.Infinite {p : ℕ | Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)}\n",
+    "state": "preparing",
+    "target_digest": "cbb6768830d590c36a046fbc39dade223bc9a45b51dda455e5829e3d377981a2"
+  },
+  "target_id": "proposition"
+}
