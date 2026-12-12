@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and one initial values specify the boundary indices, and the recurrence starts by determining the term at index two.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "Both sides of the residue equality use the same fixed Fibonacci sequence as the two source texts.",
+      "definitions": "Mathlib Nat.fib has initial values zero and one and the sum-of-two-predecessors recurrence. The order of addition is immaterial.",
+      "dependencies": "The Fibonacci function and its recurrence are supplied by Mathlib, which is the only import in the frozen target.",
+      "hypotheses": "There are no free initial values or extra restrictions on the recurrence index in the frozen proposition.",
+      "nonvacuity": "The fixed initial values and recurrence determine one value at every natural index by induction.",
+      "quantifiers": "The recurrence is fixed at every natural starting index. In the period condition the unshifted index ranges from zero upward and the shifted index is obtained by adding the candidate shift.",
+      "scope_and_credit": "Elsenhans and Jahnel specify the sequence in the first paragraph of their introduction. Shi and coauthors use the same sequence on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one cannot be prime witnesses. Two and five are admitted by the prime test. Modulus one has period one under the general positive-modulus definition.",
+      "clause": "positive-modulus-domain",
+      "conclusion": "The predicate compares periods at precisely the two positive moduli associated with each natural-number prime.",
+      "definitions": "The local period expression receives a natural modulus, instantiated in the predicate by the prime and its square.",
+      "dependencies": "The domain check uses Mathlib natural primality, natural exponentiation and remainder, together with the local period expression.",
+      "hypotheses": "Nat.Prime implies that both moduli are greater than one, which enforces the source positivity condition on all relevant inputs.",
+      "nonvacuity": "Natural primes supply positive moduli and each such modulus has a positive Fibonacci period by reversibility of the residue-pair recurrence.",
+      "quantifiers": "Set membership ranges over the natural numbers and requires primality. Both calls to the local period definition use moduli determined by this same candidate prime.",
+      "scope_and_credit": "The paper reporting the conjecture defines the period for positive integer moduli. The 2010 source discusses moduli at least two, which covers every prime and its square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula tests the sequence from index zero and excludes shift zero. At modulus one every positive shift works, giving least shift one.",
+      "clause": "least-positive-period",
+      "conclusion": "The local expression returns the same least positive period as the manuscript and the two cited research texts.",
+      "definitions": "Both sides use the same positive modulus, so equality of remainders expresses congruence. On the natural numbers the infimum of the nonempty set of valid positive shifts is its minimum.",
+      "dependencies": "The expression uses Mathlib natural infimum and Fibonacci arithmetic. The nonemptiness argument uses a permutation of the finite residue pairs.",
+      "hypotheses": "The shift must be strictly positive, and the moduli used by the target are positive by the prime condition.",
+      "nonvacuity": "On finite residue pairs the forward map sends a pair to its second component and the sum. Given the output pair, the input is the second output minus the first output, followed by the first output. The initial pair therefore returns in a positive number of steps.",
+      "quantifiers": "The set ranges over candidate natural shifts, and each candidate has to preserve every indexed residue from index zero onward.",
+      "scope_and_credit": "The 2010 introduction gives the reversibility argument and calls this minimum the Wall number. Shi and coauthors call it the Pisano period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two and five are covered by the predicate. The specialized odd-prime criteria in the literature do not limit its domain.",
+      "clause": "wall-sun-sun-prime",
+      "conclusion": "Equality expresses preservation of the period under the square lift. It is the complete condition used to select the primes.",
+      "definitions": "The two least periods are evaluated at a prime and its square. The prime-power growth theorem identifies exceptionality with equality at these two moduli, as also recorded directly by Shi and coauthors.",
+      "dependencies": "The statement uses only the local period expression and the Mathlib natural-number operations for prime, square and equality.",
+      "hypotheses": "The membership test requires primality and uses the classical Fibonacci sequence at both moduli. It carries no congruence-class restriction.",
+      "nonvacuity": "Each natural prime yields two well-defined periods. Whether their equality holds is the property at issue.",
+      "quantifiers": "The condition concerns one and the same candidate prime in both period expressions.",
+      "scope_and_credit": "Elsenhans and Jahnel define exceptionality by failure of the prime-power growth formula and show that divisibility at the square is equivalent. Shi and coauthors give the classical period equality explicitly on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any finite collection of qualifying primes leaves this claim unsettled, including a collection consisting of a single witness.",
+      "clause": "infinitely-many-primes",
+      "conclusion": "The proposition asserts that the set of exceptional primes is infinite. This preserves the affirmative infinitude expectation stated in the 2010 preprint.",
+      "definitions": "Set.Infinite states that the set of primes satisfying the displayed equality is infinite.",
+      "dependencies": "The frozen target uses Mathlib set infinitude and the local Pisano-period expression and does not assume the heuristic.",
+      "hypotheses": "There are no global assumptions about residue distributions or about other quadratic recurrences.",
+      "nonvacuity": "The equality of the two periods is tested separately at every prime. The statement demands infinitely many distinct successful primes.",
+      "quantifiers": "The infinitude operator applies to the entire set of natural primes passing the square-lift period test.",
+      "scope_and_credit": "Elsenhans and Jahnel state the expectation in paragraph four point one. Shi and coauthors restate the conjecture in their introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the bound is insufficient. For bound zero the formulation still requires a prime satisfying the equality.",
+      "clause": "unbounded-witnesses",
+      "conclusion": "A bounded subset lies in a finite initial segment, and a finite subset has a natural upper bound. These two implications establish the equivalence between set infinitude and the existence of a qualifying prime above every bound.",
+      "definitions": "Infinitude of a subset of the natural numbers is equivalent to its unboundedness in the usual natural-number order.",
+      "dependencies": "The equivalence uses ordinary order and finiteness of natural initial segments. It requires no analytic estimate on the count of primes.",
+      "hypotheses": "The witness must belong to the exceptional-prime set. The bound ranges over all natural numbers including zero.",
+      "nonvacuity": "Increasing the bound beyond any finite list requires a new qualifying prime, which accounts for the mathematical strength of infinitude.",
+      "quantifiers": "For every natural bound, a prime strictly above it must satisfy the same period equality. The witness can depend on the bound.",
+      "scope_and_credit": "The manuscript spells out the unbounded witness formulation of the infinitude expectation expressly stated by Elsenhans and Jahnel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a3e50cf1f3d51a5c9a01409c02d9a70fadfa0e32549ffead4e8b1c34f9f8651",
+  "repository": "lean4human/L4H-20261212-012546-E0FF-InfinitelyManyWallSunSunPrimes",
+  "reviewer_operation": "site-review-7w7EuJz_1cvzDgRZ1Cb7v6oWDaD0Ktpowf6ia9Izl1I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the initial values and recurrence, the positive moduli, the least positive period, the prime and square equality, the infinitude claim and its equivalent unbounded form. The prime-power growth theorem and exceptional-prime criterion in Elsenhans and Jahnel identify the set referred to in paragraph four point one. Shi and coauthors directly write the period equality and infinitude for the same classical sequence. The frozen target retains these definitions and quantifiers, including the natural index starting at zero and the prime witness above every bound. The documented year identifies the 2010 source version. The earliest proposal remains undetermined.",
+  "source_digest": "d8c9042c0a1d77154370b4492b6f65da9e7f8c70479e10f90f8c6b2cd273c157",
+  "target_id": "proposition"
+}
